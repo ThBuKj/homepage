@@ -54,6 +54,7 @@ export default async function credentialedProxyHandler(req, res, map) {
           "argocd",
           "authentik",
           "cloudflared",
+          "garage",
           "ghostfolio",
           "headscale",
           "hoarder",

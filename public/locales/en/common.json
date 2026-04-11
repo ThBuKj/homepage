@@ -844,6 +844,12 @@
         "myPrs": "My PRs",
         "approved": "Approved"
     },
+    "garage": {
+        "status": "Status",
+        "nodes": "Nodes",
+        "storage": "Storage",
+        "buckets": "Buckets"
+    },
     "gamedig": {
         "status": "Status",
         "online": "Online",
