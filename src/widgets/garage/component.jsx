@@ -29,9 +29,9 @@ export default function Component({ service }) {
     );
   }
 
-  const dataTotal = statusData.nodes?.reduce((sum, node) => sum + (node.dataPartition?.total ?? 0), 0) ?? 0;
-  const dataAvailable = statusData.nodes?.reduce((sum, node) => sum + (node.dataPartition?.available ?? 0), 0) ?? 0;
-  const dataUsed = dataTotal - dataAvailable;
+  const diskTotal = statusData.nodes?.reduce((sum, node) => sum + (node.dataPartition?.total ?? 0), 0) ?? 0;
+  const diskAvailable = statusData.nodes?.reduce((sum, node) => sum + (node.dataPartition?.available ?? 0), 0) ?? 0;
+  const diskUsed = Math.max(0, diskTotal - diskAvailable);
 
   return (
     <Container service={service}>
@@ -40,7 +40,7 @@ export default function Component({ service }) {
         value={healthData.status.charAt(0).toUpperCase() + healthData.status.slice(1)}
       />
       <Block label="garage.nodes" value={`${healthData.storageNodesUp}/${healthData.storageNodes}`} />
-      <Block label="garage.storage" value={`${t("common.bytes", { value: dataUsed })} / ${t("common.bytes", { value: dataTotal })}`} />
+      <Block label="garage.storage" value={`${t("common.bytes", { value: diskUsed })} / ${t("common.bytes", { value: diskTotal })}`} />
       <Block
         label="garage.buckets"
         value={t("common.number", { value: Array.isArray(bucketsData) ? bucketsData.length : 0 })}
